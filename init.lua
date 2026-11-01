@@ -85,11 +85,12 @@ vim.pack.add({
     'https://github.com/catppuccin/nvim',
     'https://github.com/ibhagwan/fzf-lua',
     'https://github.com/cbochs/grapple.nvim',
-    'https://github.com/direnv/direnv.vim'
+    'https://github.com/direnv/direnv.vim',
+    'https://github.com/chomosuke/typst-preview.nvim'
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'lua', 'python', 'javascript', 'typescript', 'rust', 'go', 'c' }, 
+    pattern = { 'lua', 'python', 'javascript', 'typescript', 'rust', 'go', 'c', 'typst'},
     callback = function()
         -- Enable syntax highlighting
         vim.treesitter.start()
@@ -122,7 +123,6 @@ vim.keymap.set("n", "<c-l>", function() grapple.select({ index = 4 }) end, { des
 -- mini
 
 require('mini.ai').setup()
-require('mini.pairs').setup()
 require('mini.surround').setup()
 require('mini.statusline').setup()
 require('mini.starter').setup()
@@ -224,5 +224,7 @@ vim.lsp.config('lua_ls', {
 })
 
 vim.lsp.enable('lua_ls')
+
 vim.lsp.enable('clangd')
+vim.lsp.enable('tinymist')
 vim.lsp.enable('basedpyright')
