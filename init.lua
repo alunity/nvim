@@ -130,12 +130,21 @@ require('mini.basics').setup()
 require('mini.comment').setup()
 require('mini.cmdline').setup()
 require('mini.diff').setup()
-require('mini.notify').setup()
+require('mini.notify').setup({
+    vim.api.nvim_create_user_command('DND', function()
+    vim.g.mininotify_disable = not vim.g.mininotify_disable
+    if vim.g.mininotify_disable then
+        MiniNotify.clear() -- Immediately hides active popups
+    else
+        vim.notify('Do Not Disturb: OFF', vim.log.levels.INFO)
+    end
+end, { desc = 'Toggle mini.notify Do Not Disturb' })
+})
 require('mini.git').setup()
 require('mini.cursorword').setup()
 require('mini.hipatterns').setup()
 require('mini.indentscope').setup()
-require('mini.tabline').setup()
+-- require('mini.tabline').setup()
 require('mini.trailspace').setup()
 require('mini.completion').setup({
     -- Delay in milliseconds before the menu pops up (lower is faster)
@@ -228,3 +237,5 @@ vim.lsp.enable('lua_ls')
 vim.lsp.enable('clangd')
 vim.lsp.enable('tinymist')
 vim.lsp.enable('basedpyright')
+vim.lsp.enable('ruff')
+vim.lsp.enable('hls')
