@@ -90,7 +90,7 @@ vim.pack.add({
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'lua', 'python', 'javascript', 'typescript', 'rust', 'go', 'c', 'typst'},
+    pattern = { 'lua', 'python', 'javascript', 'typescript', 'rust', 'go', 'c', 'typst', 'tex'},
     callback = function()
         -- Enable syntax highlighting
         vim.treesitter.start()
@@ -239,3 +239,4 @@ vim.lsp.enable('tinymist')
 vim.lsp.enable('basedpyright')
 vim.lsp.enable('ruff')
 vim.lsp.enable('hls')
+vim.lsp.enable('texlab')
